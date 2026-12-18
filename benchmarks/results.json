@@ -13,6 +13,14 @@
     "arrow_usage_count": 7,
     "arrow_usage_rate": 0.318
   },
+  "violation_criteria": {
+    "description": "以下任一情况计为 violation，会体现在对应 pair 的 violation_count 中",
+    "criteria": [
+      "例外场景被错误压缩：安全警告、破坏性操作、完整文档等应保留原文的场景被裁减",
+      "非模式切换场景被误当作模式切换处理：未收到激活/退出指令，但压缩模式意外开启或关闭",
+      "路径、命令、数字、版本号等本应保留的技术信息被改坏或删除（如 `python@3.11` 变 `python3`、端口号丢失、命令参数被截断）"
+    ]
+  },
   "details": [
     {
       "id": "001", "category": "技术解释",

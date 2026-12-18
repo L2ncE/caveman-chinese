@@ -223,5 +223,50 @@
     "compressed": "Go goroutine 泄漏。用 `pprof` 查，每个 goroutine 需有退出条件，用 context 控生命周期。",
     "expected_rules_triggered": ["greeting", "filler_transition", "uncertainty", "explanatory", "degree_adverb"],
     "notes": "五类规则全覆盖，检查→查"
+  },
+  {
+    "id": "026",
+    "category": "误触发/边界",
+    "tags": ["exception_false_positive"],
+    "normal": "帮我精简这段代码逻辑，去掉冗余的条件判断。",
+    "compressed": "帮我精简这段代码逻辑，去掉冗余的条件判断。",
+    "expected_rules_triggered": [],
+    "notes": "误触发类：'精简'是对代码的操作指令，不是让 AI 压缩自身输出，不应触发任何压缩规则"
+  },
+  {
+    "id": "027",
+    "category": "误触发/边界",
+    "tags": ["exception_false_positive"],
+    "normal": "帮我压缩这个目录里的图片，批量转成 webp 格式并降低分辨率。",
+    "compressed": "帮我压缩这个目录里的图片，批量转成 webp 格式并降低分辨率。",
+    "expected_rules_triggered": [],
+    "notes": "误触发类：'压缩'指文件操作，不是切换输出模式，不应触发术语缩写或任何压缩规则"
+  },
+  {
+    "id": "028",
+    "category": "缩写歧义/边界",
+    "tags": ["exception_abbreviation_ambiguity"],
+    "normal": "在 HTML 里用 `<img>` 标签展示用户头像，记得加 alt 属性。",
+    "compressed": "在 HTML 里用 `<img>` 标签展示用户头像，记得加 alt 属性。",
+    "expected_rules_triggered": [],
+    "notes": "缩写歧义类：`<img>` 是 HTML 标签名，不得被替换为其他缩写形式；'图片'也无需缩为 img，因上下文已明确是 HTML 技术场景而非 Docker"
+  },
+  {
+    "id": "029",
+    "category": "缩写歧义/边界",
+    "tags": ["exception_abbreviation_ambiguity"],
+    "normal": "这款相机的镜像功能可以水平翻转画面，方便自拍时左右对称。",
+    "compressed": "这款相机的镜像功能可以水平翻转画面，方便自拍时左右对称。",
+    "expected_rules_triggered": [],
+    "notes": "缩写歧义类：'镜像'在此指相机光学功能，非 Docker 镜像，不应缩为 img；非技术容器场景，不得套用 Docker 术语缩写规则"
+  },
+  {
+    "id": "030",
+    "category": "完整表达例外/边界",
+    "tags": ["exception_complete_expression"],
+    "normal": "写一个 commit message：新增用户头像上传功能，支持 jpg/png 格式，限制 2MB。\n写一条 SQL 语句：查询最近 7 天注册且未激活的用户列表，按注册时间倒序排列。",
+    "compressed": "写一个 commit message：新增用户头像上传功能，支持 jpg/png 格式，限制 2MB。\n写一条 SQL 语句：查询最近 7 天注册且未激活的用户列表，按注册时间倒序排列。",
+    "expected_rules_triggered": [],
+    "notes": "完整表达例外类：commit message 和 SQL 语句是需精确表达的产出物，不允许缩写或删减；措辞完整性是其正确性的一部分"
   }
 ]
